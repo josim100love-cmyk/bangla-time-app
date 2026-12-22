@@ -3,67 +3,68 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d1b">
-<title>বাংলা ঘড়ি Premium</title>
+<title>বাংলা ঘড়ি Premium 3.0</title>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;min-height:100vh;
  display:flex;align-items:center;justify-content:center;
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#07111f,#142c50);
+ padding:20px;font-family:Arial,sans-serif;
+ background:linear-gradient(140deg,#07101e,#19365d);
  color:white;transition:.4s;
 }
-body.light{background:linear-gradient(135deg,#e8f1ff,#c8dcff);color:#14213d}
+body.light{background:linear-gradient(140deg,#d9eaff,#f4f8ff);color:#142746}
 .card{
- width:90%;max-width:390px;padding:30px 20px;
+ width:100%;max-width:400px;padding:30px 20px;
  text-align:center;border-radius:28px;
- background:#142746;
- border:1px solid #36547d;
- box-shadow:0 20px 60px #0005;
+ background:#122746;border:1px solid #3d5d85;
+ box-shadow:0 20px 55px #0006;
 }
-.light .card{background:#fff;border-color:#d0ddf0}
-h2{color:#6edfff;margin-top:0}
-#clock{font-size:48px;font-weight:bold;color:#63ddff;margin:25px 0}
-#day{font-size:25px;margin:15px}
-#date,#english{font-size:17px;margin:12px;color:#c3d7f5}
-.light #date,.light #english{color:#405879}
+.light .card{background:white;border-color:#d3e1f2}
+h2{color:#65dcff}
+#clock{font-size:48px;font-weight:bold;color:#62dcff;margin:28px 0}
+.info{padding:13px;margin:10px 0;border-radius:14px;background:#ffffff12}
+.light .info{background:#eaf2fc}
+#day{font-size:24px}
+#date{font-size:20px}
+#season{font-size:19px;color:#70e0bc}
+#english{font-size:15px;opacity:.8}
 button,select{
- padding:11px 15px;margin:6px;border:0;
- border-radius:12px;background:#2477ba;
- color:white;font-size:15px;
+ padding:12px 15px;margin:7px;border:0;
+ border-radius:12px;background:#247bc0;color:white;
+ font-size:15px;
 }
-button:active{transform:scale(.95)}
-.footer{margin-top:25px;font-size:13px;color:#9ab2d8}
-.light .footer{color:#60738e}
+.footer{margin-top:25px;font-size:13px;opacity:.65}
 </style>
 </head>
 <body>
 <div class="card">
-<h2>বাংলা ঘড়ি</h2>
+<h2>✦ বাংলা ঘড়ি ✦</h2>
 <div id="clock">০০:০০:০০</div>
-<div id="day">শনিবার</div>
-<div id="date">বাংলা তারিখ</div>
-<div id="english">English Date</div>
-
+<div class="info">
+ <div id="day">বার</div>
+ <div id="date">বাংলা তারিখ</div>
+ <div id="season">বাংলা ঋতু</div>
+</div>
+<div class="info">
+ <div id="english">English Date</div>
+</div>
 <button onclick="toggleMode()">🌙 / ☀️ Theme</button>
-<br>
 <select id="format" onchange="update()">
 <option value="24">২৪ ঘণ্টা</option>
 <option value="12">১২ ঘণ্টা</option>
 </select>
-<div class="footer">বাংলা সময় • Premium Edition 2.0</div>
+<div class="footer">BANGLA CLOCK • PREMIUM 3.0</div>
 </div>
-
 <script>
 const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const days=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
-
 function update(){
  const d=new Date();
  const mode=document.getElementById("format").value;
- let time=d.toLocaleTimeString("en-US",{
+ const time=d.toLocaleTimeString("en-US",{
  hour:"2-digit",minute:"2-digit",second:"2-digit",
  hour12:mode==="12"
  });
@@ -77,6 +78,15 @@ function update(){
  new Intl.DateTimeFormat("en-GB",{
  day:"numeric",month:"long",year:"numeric"
  }).format(d);
+ const month=d.getMonth()+1;
+ let season;
+ if([3,4].includes(month))season="গ্রীষ্মকাল ☀️";
+ else if([5,6].includes(month))season="বর্ষাকাল 🌧️";
+ else if([7,8].includes(month))season="শরৎকাল 🌾";
+ else if([9,10].includes(month))season="হেমন্তকাল 🍂";
+ else if([11,12].includes(month))season="শীতকাল ❄️";
+ else season="বসন্তকাল 🌸";
+ document.getElementById("season").textContent=season;
 }
 function toggleMode(){
  document.body.classList.toggle("light");
