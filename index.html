@@ -40,6 +40,31 @@ button,select{
 </style>
 </head>
 <body>
+<div id="splash">
+  <div class="logo">🕒</div>
+  <h1>বাংলা ঘড়ি</h1>
+  <p>PREMIUM EDITION 4.0</p>
+  <small>Developed by SK King</small>
+</div>
+
+<style>
+#splash{
+ position:fixed;inset:0;z-index:9999;
+ background:linear-gradient(145deg,#07101e,#19365d);
+ color:white;display:flex;
+ flex-direction:column;align-items:center;
+ justify-content:center;
+ animation:hideSplash .7s ease 2s forwards;
+}
+#splash .logo{font-size:75px}
+#splash h1{color:#65dcff}
+#splash p{letter-spacing:3px;font-size:12px}
+#splash small{margin-top:30px;opacity:.7}
+@keyframes hideSplash{
+ to{opacity:0;visibility:hidden}
+}
+</style>
+
 <div class="card">
 <h2>✦ বাংলা ঘড়ি ✦</h2>
 <div id="clock">০০:০০:০০</div>
@@ -76,7 +101,7 @@ function update(){
  }).format(d);
  document.getElementById("english").textContent=
  new Intl.DateTimeFormat("en-GB",{
- day:"numeric",month:"long",year:"numeric"
+ day:"numeric",month:"long",year:"numerric"
  }).format(d);
  const month=d.getMonth()+1;
  let season;
