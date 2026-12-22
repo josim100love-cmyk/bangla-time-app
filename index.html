@@ -4,148 +4,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>বাংলা ডিজিটাল ঘড়ি</title>
-
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#10172a">
-
+<meta name="theme-color" content="#080d1b">
+<title>বাংলা ঘড়ি</title>
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(145deg,#080d1b,#142448);
+ color:white;font-family:Arial,sans-serif;
 }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  font-family: sans-serif;
-  color: white;
-  background: linear-gradient(
-    135deg,
-    #10172a,
-    #263b65,
-    #10172a
-  );
+.card{
+ width:90%;max-width:390px;padding:35px 20px;
+ text-align:center;border-radius:28px;
+ background:linear-gradient(145deg,#172849,#10182d);
+ border:1px solid #34466b;
+ box-shadow:0 15px 50px #0008;
 }
-
-.clock {
-  width: 100%;
-  max-width: 450px;
-  padding: 40px 15px;
-  text-align: center;
-  border: 1px solid #ffffff35;
-  border-radius: 30px;
-  background: #ffffff12;
-  box-shadow: 0 15px 45px #0005;
-}
-
-h2 {
-  color: #72e8ff;
-  font-size: 27px;
-  margin-bottom: 45px;
-}
-
-#time {
-  font-size: clamp(35px, 10vw, 55px);
-  font-weight: bold;
-  white-space: nowrap;
-  margin-bottom: 35px;
-}
-
-#date {
-  font-size: 21px;
-  line-height: 1.8;
-}
-
-#englishDate {
-  font-size: 14px;
-  color: #b8c9e8;
-  margin-top: 15px;
-}
-
-button {
-  margin-top: 30px;
-  padding: 12px 22px;
-  border: 0;
-  border-radius: 20px;
-  background: #72e8ff;
-  color: #10172a;
-  font-size: 15px;
-  font-weight: bold;
-}
+h2{color:#8bbaff;margin-top:0}
+#clock{font-size:48px;font-weight:bold;color:#61d9ff}
+#day{font-size:25px;margin-top:20px}
+#date{font-size:19px;margin-top:12px;color:#c8d8f5}
+#year{margin-top:10px;color:#91a8d0}
+.footer{margin-top:30px;color:#8197bd;font-size:13px}
 </style>
 </head>
-
 <body>
-
-<div class="clock">
-
+<div class="card">
 <h2>বাংলা ডিজিটাল ঘড়ি</h2>
-
-<div id="time">০০:০০:০০</div>
-
-<div id="date">তারিখ লোড হচ্ছে...</div>
-
-<div id="englishDate"></div>
-
-<button onclick="toggleFormat()">
-১২ / ২৪ ঘণ্টা
-</button>
-
+<div id="clock">০০:০০:০০</div>
+<div id="day">শনিবার</div>
+<div id="date">বাংলা তারিখ</div>
+<div id="year"></div>
+<div class="footer">বাংলা সময় • বাংলা ক্যালেন্ডার</div>
 </div>
-
 <script>
-let hour12 = true;
-
-function toggleFormat() {
-  hour12 = !hour12;
-  updateClock();
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const days=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+function update(){
+ const d=new Date();
+ document.getElementById("clock").textContent=
+ bn(d.toLocaleTimeString("en-GB",{hour12:false}));
+ document.getElementById("day").textContent=days[d.getDay()];
+ const parts=new Intl.DateTimeFormat("bn-BD-u-ca-beng",
+ {day:"numeric",month:"long",year:"numeric"}).format(d);
+ document.getElementById("date").textContent=parts;
+ document.getElementById("year").textContent=
+ "ইংরেজি সাল: "+bn(d.getFullYear());
 }
-
-function updateClock() {
-
-  const now = new Date();
-
-  document.getElementById("time").textContent =
-    now.toLocaleTimeString("bn-BD", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: hour12
-    });
-
-  document.getElementById("date").textContent =
-    now.toLocaleDateString("bn-BD", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
-
-  document.getElementById("englishDate").textContent =
-    now.toLocaleDateString("en-US", {
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
-}
-
-updateClock();
-setInterval(updateClock, 1000);
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function() {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(function(error) {
-        console.log("SW Error:", error);
-      });
-  });
-}
+update();
+setInterval(update,1000);
 </script>
-
 </body>
 </html>
