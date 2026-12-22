@@ -5,52 +5,81 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1b">
-<title>বাংলা ঘড়ি</title>
+<title>বাংলা ঘড়ি Premium</title>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;min-height:100vh;
  display:flex;align-items:center;justify-content:center;
- background:linear-gradient(145deg,#080d1b,#142448);
- color:white;font-family:Arial,sans-serif;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#07111f,#142c50);
+ color:white;transition:.4s;
 }
+body.light{background:linear-gradient(135deg,#e8f1ff,#c8dcff);color:#14213d}
 .card{
- width:90%;max-width:390px;padding:35px 20px;
+ width:90%;max-width:390px;padding:30px 20px;
  text-align:center;border-radius:28px;
- background:linear-gradient(145deg,#172849,#10182d);
- border:1px solid #34466b;
- box-shadow:0 15px 50px #0008;
+ background:#142746;
+ border:1px solid #36547d;
+ box-shadow:0 20px 60px #0005;
 }
-h2{color:#8bbaff;margin-top:0}
-#clock{font-size:48px;font-weight:bold;color:#61d9ff}
-#day{font-size:25px;margin-top:20px}
-#date{font-size:19px;margin-top:12px;color:#c8d8f5}
-#year{margin-top:10px;color:#91a8d0}
-.footer{margin-top:30px;color:#8197bd;font-size:13px}
+.light .card{background:#fff;border-color:#d0ddf0}
+h2{color:#6edfff;margin-top:0}
+#clock{font-size:48px;font-weight:bold;color:#63ddff;margin:25px 0}
+#day{font-size:25px;margin:15px}
+#date,#english{font-size:17px;margin:12px;color:#c3d7f5}
+.light #date,.light #english{color:#405879}
+button,select{
+ padding:11px 15px;margin:6px;border:0;
+ border-radius:12px;background:#2477ba;
+ color:white;font-size:15px;
+}
+button:active{transform:scale(.95)}
+.footer{margin-top:25px;font-size:13px;color:#9ab2d8}
+.light .footer{color:#60738e}
 </style>
 </head>
 <body>
 <div class="card">
-<h2>বাংলা ডিজিটাল ঘড়ি</h2>
+<h2>বাংলা ঘড়ি</h2>
 <div id="clock">০০:০০:০০</div>
 <div id="day">শনিবার</div>
 <div id="date">বাংলা তারিখ</div>
-<div id="year"></div>
-<div class="footer">বাংলা সময় • বাংলা ক্যালেন্ডার</div>
+<div id="english">English Date</div>
+
+<button onclick="toggleMode()">🌙 / ☀️ Theme</button>
+<br>
+<select id="format" onchange="update()">
+<option value="24">২৪ ঘণ্টা</option>
+<option value="12">১২ ঘণ্টা</option>
+</select>
+<div class="footer">বাংলা সময় • Premium Edition 2.0</div>
 </div>
+
 <script>
 const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const days=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+
 function update(){
  const d=new Date();
- document.getElementById("clock").textContent=
- bn(d.toLocaleTimeString("en-GB",{hour12:false}));
+ const mode=document.getElementById("format").value;
+ let time=d.toLocaleTimeString("en-US",{
+ hour:"2-digit",minute:"2-digit",second:"2-digit",
+ hour12:mode==="12"
+ });
+ document.getElementById("clock").textContent=bn(time);
  document.getElementById("day").textContent=days[d.getDay()];
- const parts=new Intl.DateTimeFormat("bn-BD-u-ca-beng",
- {day:"numeric",month:"long",year:"numeric"}).format(d);
- document.getElementById("date").textContent=parts;
- document.getElementById("year").textContent=
- "ইংরেজি সাল: "+bn(d.getFullYear());
+ document.getElementById("date").textContent=
+ new Intl.DateTimeFormat("bn-BD-u-ca-beng",{
+ day:"numeric",month:"long",year:"numeric"
+ }).format(d);
+ document.getElementById("english").textContent=
+ new Intl.DateTimeFormat("en-GB",{
+ day:"numeric",month:"long",year:"numeric"
+ }).format(d);
+}
+function toggleMode(){
+ document.body.classList.toggle("light");
 }
 update();
 setInterval(update,1000);
