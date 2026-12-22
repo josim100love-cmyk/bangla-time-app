@@ -1,0 +1,13 @@
+
+{
+  "name": "বাংলা ডিজিটাল ঘড়ি",
+  "short_name": "বাংলা ঘড়ি",
+  "description": "বাংলা সময়, বার ও তারিখ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10172a",
+  "theme_color": "#10172a",
+  "lang": "bn"
+}
